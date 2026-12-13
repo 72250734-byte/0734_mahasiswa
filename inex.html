@@ -1,0 +1,40 @@
+<?php
+
+require_once "koneksi.php";
+
+if (isset($_GET["nim"]) && empty($_GET["nim"])) {
+    die("Error : Parameter NIM tidak ditemukan :(");
+}
+
+$nim_targe = $_GET["nim"];
+
+$sql = $koneksi->prepare("DELETE from mahasiswa where nim = ? ");
+
+if ($sql) {
+    $sql->bind_param("s", $nim_targe);
+    if ($sql->execute()) {
+        if ($sql->affected_rows > 0) {
+            $msg = "Data mahasiswa dengan nim " . $nim_targe . "Berhasil di hapus";
+        } else {
+            $pesan_error = "Gagal menghapus data " . $nim_targe;
+        }
+        $pesan_error = "Gagal menyiapkan Query SQL " . $koneksi->error;
+    }
+}
+$sql = $koneksi->close();
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Status Penghapusan Data</title>
+</head>
+
+<body>">
+
+   </div>
+</body>
+
+</html>
